@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CC102 Computer Programming - Study Notes</title>
+  
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Highlight.js CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css" id="hljs-theme">
+  
+  <!-- KaTeX for math formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-tertiary: #334155;
+      --card-bg: rgba(30, 41, 59, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-light: rgba(56, 189, 248, 0.15);
+      --border: rgba(255, 255, 255, 0.1);
+      --code-bg: #0d1117;
+      --table-header: #1e293b;
+      --table-border: #334155;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #ffffff;
+      --bg-tertiary: #e2e8f0;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-light: rgba(2, 132, 199, 0.1);
+      --border: rgba(0, 0, 0, 0.1);
+      --code-bg: #f8fafc;
+      --table-header: #f8fafc;
+      --table-border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.65;
+    }
+
+    /* Top Navigation Header */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .brand i {
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-box {
+      position: relative;
+      width: 280px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+      padding: 0.5rem 1rem 0.5rem 2.25rem;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .btn-icon {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-icon:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    .container {
+      display: flex;
+      flex: 1;
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Tabs Sidebar / Navigation */
+    .tabs-nav {
+      width: 290px;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      padding: 1.25rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      position: sticky;
+      top: 61px;
+      height: calc(100vh - 61px);
+      overflow-y: auto;
+    }
+
+    .nav-section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 0.5rem 0.75rem 0.25rem;
+    }
+
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .tab-btn i {
+      font-size: 1rem;
+      width: 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .tab-btn:hover {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    }
+
+    .tab-btn.active i {
+      color: #ffffff;
+    }
+
+    /* Content Area */
+    .content-pane {
+      flex: 1;
+      padding: 2.5rem 3.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      overflow-y: auto;
+    }
+
+    /* Markdown Styling */
+    .markdown-body {
+      color: var(--text-primary);
+      font-size: 1.05rem;
+    }
+
+    .markdown-body h1 {
+      font-size: 2.25rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .markdown-body h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .markdown-body h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .markdown-body p {
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      margin-bottom: 1.25rem;
+      padding-left: 1.75rem;
+      color: var(--text-secondary);
+    }
+
+    .markdown-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    .markdown-body blockquote {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-light);
+      padding: 0.85rem 1.25rem;
+      margin: 1.25rem 0;
+      border-radius: 0 8px 8px 0;
+      color: var(--text-primary);
+    }
+
+    .markdown-body blockquote p {
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    /* Tables */
+    .markdown-body table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      background: var(--card-bg);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--table-border);
+    }
+
+    .markdown-body th, .markdown-body td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--table-border);
+    }
+
+    .markdown-body th {
+      background-color: var(--table-header);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .markdown-body tr:hover {
+      background-color: var(--accent-light);
+    }
+
+    /* Code & Pre */
+    .markdown-body pre {
+      background-color: var(--code-bg);
+      border-radius: 8px;
+      padding: 1rem;
+      margin: 1.25rem 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      position: relative;
+    }
+
+    .markdown-body code {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9em;
+      background: var(--bg-tertiary);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--accent);
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Copy Button */
+    .copy-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #fff;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .markdown-body pre:hover .copy-btn {
+      opacity: 1;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+    }
+
+    /* Mermaid Diagrams */
+    .mermaid {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+      }
+      .tabs-nav {
+        width: 100%;
+        height: auto;
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .tab-btn {
+        white-space: nowrap;
+      }
+      .content-pane {
+        padding: 1.5rem;
+      }
+      .search-box {
+        width: 180px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--card-bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header>
+    <a href="#" class="brand" onclick="switchTab('overview'); return false;">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <span>CC102 Study Notes</span>
+    </a>
+    
+    <div class="header-controls">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search notes (e.g. SDLC, TDD, loop)..." oninput="filterNotes()">
+      </div>
+      <button class="btn-icon" onclick="toggleTheme()" title="Toggle Theme" id="themeBtn">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="btn-icon" onclick="window.print()" title="Print Notes">
+        <i class="fa-solid fa-print"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Navigation Tabs Sidebar -->
+    <nav class="tabs-nav" id="tabsNav">
+      <div class="nav-section-title">Navigation</div>
+      <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+        <i class="fa-solid fa-house"></i> Overview & Index
+      </button>
+      
+      <div class="nav-section-title">Lecture Modules</div>
+      <button class="tab-btn" data-tab="topic1" onclick="switchTab('topic1')">
+        <i class="fa-solid fa-arrows-spin"></i> Topic 1: SDLC
+      </button>
+      <button class="tab-btn" data-tab="topic2" onclick="switchTab('topic2')">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Topic 2: Tools & Tech
+      </button>
+      <button class="tab-btn" data-tab="topic3" onclick="switchTab('topic3')">
+        <i class="fa-solid fa-diagram-project"></i> Topic 3: Flowcharts
+      </button>
+      <button class="tab-btn" data-tab="topic4" onclick="switchTab('topic4')">
+        <i class="fa-solid fa-box-archive"></i> Topic 4: Variables
+      </button>
+      <button class="tab-btn" data-tab="topic5" onclick="switchTab('topic5')">
+        <i class="fa-solid fa-binary"></i> Topic 5: Data Types
+      </button>
+      <button class="tab-btn" data-tab="topic6" onclick="switchTab('topic6')">
+        <i class="fa-solid fa-lock"></i> Topic 6: Constants
+      </button>
+      <button class="tab-btn" data-tab="topic7" onclick="switchTab('topic7')">
+        <i class="fa-solid fa-bolt"></i> Topic 7: Operators
+      </button>
+      <button class="tab-btn" data-tab="topic8" onclick="switchTab('topic8')">
+        <i class="fa-solid fa-calculator"></i> Topic 8: Expressions
+      </button>
+    </nav>
+
+    <!-- Main Tab Content Pane -->
+    <main class="content-pane">
+      <div class="markdown-body" id="renderedContent">
+        <!-- Rendered markdown goes here -->
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    CC102 Computer Programming — Comprehensive Final Exam Notes • Generated for Antigravity Workspace
+  </footer>
+
+  <!-- Scripts: Marked.js, Highlight.js, Mermaid.js, KaTeX -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <!-- Markdown Data Store -->
+  <script>
+    const markdownData = {
+      overview: "# \ud83d\udcda CC102 - Computer Programming: Final Study Notes\n\nWelcome to the comprehensive, interactive study notes for **CC102 Computer Programming**. This guide covers all core concepts, definitions, architectural stages, flowchart standards, syntax rules, memory models, operators, and expression evaluation from Topics 1 through 8.\n\n---\n\n## \ud83d\uddc2\ufe0f Table of Contents\n\n| Tab | Topic Title | Key Concepts Covered |\n| :--- | :--- | :--- |\n| **Topic 1** | **Software Development Life Cycle (SDLC)** | SDLC Definition, 6 Core Phases, SRS & DDS, Testing, Industrial Deployment & Maintenance |\n| **Topic 2** | **Tools & Techniques in Programming** | 10 Developer Tools (IDEs, Git, CI/CD, Docker) & 10 Techniques (OOP, Agile, TDD, Security) |\n| **Topic 3** | **Algorithms, Flowcharts & Pseudocode** | Al-Khwarizmi, 6 Standard Flowchart Symbols, 5 Rules, Pros/Cons, 3 Full Flowchart Examples |\n| **Topic 4** | **Variables & Naming Rules** | Memory Allocation, 5 Naming Rules, camelCase Conventions, Valid vs. Invalid Identifiers |\n| **Topic 5** | **Data Types with Modifiers** | Primitive vs. Reference Types, `signed`/`unsigned`, `short`/`long`, Bit Ranges & Memory Optimization |\n| **Topic 6** | **Understanding Constants** | Immutability, Magic Numbers, Declarations (`const`, `final`, `ALL_CAPS`), Literal/Symbolic/Enums |\n| **Topic 7** | **Understanding Operators** | 7 Operator Classes: Arithmetic, Relational, Logical, Bitwise, Assignment, Inc/Dec, Ternary |\n| **Topic 8** | **Understanding Expressions** | Operands vs. Operators, 6 Expression Types, Compound PEMDAS Precedence Rules |\n\n---\n\n### \ud83d\udca1 Quick Navigation Tips\n- Click on any **Tab** above or use the sidebar buttons to switch between topics.\n- Use the **Search Bar** to find specific programming concepts across all modules.\n- Toggle between **Dark Mode** and **Light Mode** using the theme switch at the top right.\n- Code blocks include easy **Copy to Clipboard** buttons for quick practice.\n",
+      topic1: "# \ud83d\udd04 Topic 1: Software Development Life Cycle (SDLC)\n> **Reference Module:** `Cc102-TOPIC-1.pptx`\n\n---\n\n## 1. What is the Software Development Life Cycle (SDLC)?\n\n> [!NOTE]\n> **Definition:** The **Software Development Life Cycle (SDLC)** is a structured, step-by-step methodology and process used by software organizations to design, develop, test, deploy, and maintain high-quality software.\n\n### Core Principles & Purpose:\n* **Step-by-Step Procedure:** Defines a precise roadmap describing how to develop, maintain, replace, and enhance specific software.\n* **Continuous Quality Improvement:** Establishes a systematic framework for enhancing software reliability and optimizing development workflows.\n* **Role Clarification:** Specifies the explicit tasks and deliverables expected from software engineers, developers, testers, and project managers at each stage.\n* **Expectation & Budget Management:** Ensures that the end product fulfills customer expectations, satisfies all user requirements, and stays strictly within the allocated budget and timeframe.\n* **Developer Significance:** Having prior knowledge of SDLC principles is vital for every software developer to ensure structured, predictable, and successful project execution.\n\n---\n\n## 2. Core Objectives & Goals of the SDLC Model\n\n```mermaid\ngraph LR\n    A[SDLC Goals] --> B[High Quality & Reliability]\n    A --> C[Customer Satisfaction]\n    A --> D[Operational Efficiency]\n    A --> E[Cost-Effectiveness & Budget]\n    A --> F[Timely Delivery]\n```\n\n1. **High Quality:** Deliver robust, defect-free, scalable, and maintainable software products.\n2. **User Satisfaction:** Accurately meet and exceed customer and end-user operational requirements.\n3. **Efficiency:** Establish organized development workflows that eliminate redundant or wasted effort.\n4. **Cost-Effectiveness:** Maintain development, licensing, and operational costs within the planned budget.\n5. **Timeliness:** Complete milestones and software delivery within predefined schedules and deadlines.\n\n---\n\n## 3. The Six (6) Phases / Stages of SDLC\n\n```mermaid\ngraph TD\n    S1[\"1. Planning & Requirement Analysis\"] --> S2[\"2. Defining Requirements (SRS)\"]\n    S2 --> S3[\"3. Designing Architecture (DDS)\"]\n    S3 --> S4[\"4. Developing Product (Coding)\"]\n    S4 --> S5[\"5. Product Testing & Integration\"]\n    S5 --> S6[\"6. Deployment & Maintenance\"]\n```\n\n### \ud83d\udccd Stage 1: Planning and Requirement Analysis\n* **Overview:** Planning is the foundational and most critical starting point of any software development endeavor.\n* **Requirement Gathering:** Developers and analysts gather requirements through direct customer interviews, sales feedback, and extensive market surveys.\n* **Role in Quality:** The information gathered forms the core building blocks of the project. The ultimate quality of the software depends directly on the thoroughness of this planning phase.\n* **Key Sub-Activities:**\n  * **Define Project Scope:** Outline system boundaries, deliverable features, and operational constraints.\n  * **Set Objectives and Goals:** Define tangible business outcomes and technical milestones.\n  * **Resource Planning:** Allocate budget, human capital, technology stack, and project schedules.\n\n---\n\n### \ud83d\udccd Stage 2: Defining Requirements\n* **Overview:** All requirements for the target software are specified, documented, and formally approved by customers, market analysts, and stakeholders.\n* **Core Artifact \u2014 SRS (Software Requirement Specification):**\n  * A formal, authoritative document detailing everything that must be defined, developed, and delivered during the entire project lifecycle.\n* **Key Sub-Activities:**\n  * **Functional Requirements:** Specific system behaviors, calculations, data manipulations, and user features.\n  * **Technical / Non-Functional Requirements:** Performance benchmarks, security standards, scalability, platform compatibility, and disaster recovery.\n  * **Requirement Reviews & Formal Approval:** Collaborative review sessions ensuring stakeholder consensus.\n\n---\n\n### \ud83d\udccd Stage 3: Designing Architecture (Design)\n* **Overview:** Software architects and system designers translate the approved SRS into technical blueprints before writing code.\n* **Core Artifact \u2014 DDS (Design Document Specification):**\n  * Details system architectures, module breakdowns, database schemas, and integration points, evaluated and signed off by technical leads and stakeholders.\n* **Key Sub-Activities:**\n  * **High-Level Design (HLD):** High-level system architecture, module interaction, database architecture, and network topology.\n  * **Low-Level Design (LLD):** Detailed module logic, class definitions, function signatures, pseudo-algorithms, interface details, and error handling.\n\n---\n\n### \ud83d\udccd Stage 4: Developing Product (Coding / Implementation)\n* **Overview:** The actual programming and construction phase where developers write source code strictly adhering to the DDS designs.\n* **Protocols & Standards:** Developers must follow organizational coding standards, naming conventions, and protocols.\n* **Tools & Languages:**\n  * *Tools:* Compilers, interpreters, linkers, build tools, and debuggers.\n  * *Languages:* C, C++, Python, Java, C#, etc., selected based on project specifications.\n* **Key Sub-Activities:**\n  * **Scalable Development:** Writing modular, readable, and reusable code.\n  * **Standard Code Practices:** Applying consistent style conventions, documentation, and comments.\n  * **Version Control:** Managing branches, commits, and pull requests.\n  * **Code Review:** Peer reviews to detect logic errors early and ensure compliance with coding standards.\n\n---\n\n### \ud83d\udccd Stage 5: Product Testing and Integration\n* **Overview:** Rigorous testing is conducted to verify smooth execution, stability, and adherence to quality criteria specified in the SRS.\n* **Verification Stages:** Minimal unit testing occurs during development, followed by comprehensive integration, system, performance, and regression testing.\n* **Documentation & Training:**\n  * *Software Documentation:* Essential for understanding internal functions, system workflows, maintenance procedures, and user guides.\n  * *User/Employee Training:* Enhances operational performance and ensures users and support teams understand the system.\n* **Key Sub-Activities:**\n  * **System Testing:** Testing the fully integrated software as a single cohesive unit.\n  * **Manual Testing:** Human-driven exploratory testing, UI validation, and user acceptance testing (UAT).\n  * **Automated Testing:** Automated test suites, unit testing, integration tests, and regression tests.\n\n---\n\n### \ud83d\udccd Stage 6: Deployment and Maintenance of Products\n* **Overview:** The thoroughly tested product is deployed to the production/live environment according to organizational deployment strategies (e.g., phased rollout, canary release, beta testing).\n* **Industrial Environment Testing:** Verified under real-world industrial workloads to guarantee smooth performance and stability.\n* **Ongoing Supervision:** Continuous monitoring, operational support, bug fixing, security patches, and iterative enhancements based on real customer feedback.\n* **Key Sub-Activities:**\n  * **Release Planning:** Defining release windows, environment configurations, and rollback contingencies.\n  * **Deployment Automation:** Utilizing CI/CD release pipelines and automated infrastructure provisioning.\n  * **Maintenance:** Troubleshooting issues, patching bugs, performance tuning, and software updates.\n  * **Feedback Loop:** Collecting analytics and user feedback to inform future development cycles.\n\n---\n\n## 4. Topic 1 Summary & Key Takeaways\n- The SDLC provides an indispensable framework for structured, predictable, and optimized software engineering.\n- Adapting SDLC principles enables teams to innovate and effectively deliver robust solutions in a rapidly evolving technological environment.\n",
+      topic2: "# \ud83d\udee0\ufe0f Topic 2: Tools and Techniques in Programming\n> **Reference Module:** `CC-102-T2.pptx`\n\n---\n\n## 1. Introduction\nModern software engineering relies on specialized **tools** and proven **techniques** to construct efficient, maintainable, scalable, and secure software applications.\n\n---\n\n## 2. Ten (10) Essential Programming Tools\n\n| # | Tool Category | Description & Purpose | Industry Examples |\n| :-: | :--- | :--- | :--- |\n| **1** | **Integrated Development Environments (IDEs)** | Comprehensive software suites combining source code editors, build automation tools, and debuggers. Features intelligent autocompletion, syntax highlighting, and VCS integration. | Visual Studio Code, IntelliJ IDEA, Eclipse, PyCharm, Visual Studio, NetBeans, Code::Blocks, BlueJ, AWS Cloud9 |\n| **2** | **Version Control Systems (VCS)** | Systems that track file changes over time, manage branches, merge conflicts, and facilitate team collaboration. | Git (Distributed), SVN (Centralized). Platforms: GitHub, GitLab, Bitbucket |\n| **3** | **Build Tools** | Automate source code compilation, packaging (JAR, WAR, EXE), dependency resolution, and deployment preparation. | Maven, Gradle, Apache Ant, Make, CMake |\n| **4** | **Testing Frameworks** | Libraries providing standardized harnesses and assertions to automate unit, integration, and functional test execution. | JUnit (Java), PyTest (Python), Mocha (JavaScript), NUnit (C#), Jest |\n| **5** | **CI/CD Pipelines** | Continuous Integration and Continuous Deployment pipelines that automate code integration, builds, testing, and production releases. | Jenkins, GitHub Actions, GitLab CI, Travis CI, CircleCI |\n| **6** | **Databases (DBMS)** | Structured software systems designed to store, manage, query, and retrieve persistent application data. | **SQL:** MySQL, PostgreSQL, Oracle, MS SQL Server.<br>**NoSQL:** MongoDB, Redis, Cassandra |\n| **7** | **Containers & Virtualization** | Technologies packaging applications with all runtime dependencies into lightweight, isolated containers ensuring identical behavior across environments. | Docker, Kubernetes, Vagrant, Podman |\n| **8** | **API Development Tools** | Utilities designed to design, mock, test, inspect, and document Application Programming Interfaces (APIs). | Postman, Swagger (OpenAPI), Insomnia, SoapUI |\n| **9** | **Debugging Tools** | Diagnostic utilities enabling developers to set breakpoints, inspect memory/variables, trace stack calls, and resolve bugs. | GDB (GNU Debugger), Chrome DevTools, Visual Studio Debugger, Log4j |\n| **10** | **Profiling & Performance Tools** | Diagnostic tools measuring execution speed, memory allocation, CPU cycles, and thread activity to detect bottlenecks and leaks. | JProfiler (Java), Valgrind (C/C++), Chrome DevTools Profiler |\n\n---\n\n## 3. Ten (10) Key Programming Techniques\n\n### 1. Object-Oriented Programming (OOP)\n* **Definition:** A programming paradigm organized around real-world objects containing data (attributes) and code (methods).\n* **The Four Pillars of OOP:**\n  1. **Encapsulation:** Bundling data and methods within a class while restricting direct external access to internal states.\n  2. **Inheritance:** Enabling a new class (subclass) to inherit attributes and behaviors from an existing class (superclass).\n  3. **Polymorphism:** Allowing entities to take on multiple forms through method overloading (compile-time) and method overriding (runtime).\n  4. **Abstraction:** Hiding complex implementation details and exposing only essential interfaces to users.\n* **Benefits:** Modularity, code reusability, and architectural scalability.\n\n---\n\n### 2. Functional Programming (FP)\n* **Definition:** A declarative programming paradigm treating computation as the evaluation of mathematical functions, avoiding mutable state and side effects.\n* **Core Concepts:**\n  * **Pure Functions:** Given the same input, always returns the same output without modifying global state.\n  * **Immutability:** Data cannot be modified once created; updates yield new data structures.\n  * **First-Class Functions:** Functions can be stored in variables, passed as arguments, and returned from other functions.\n* **Benefits:** Code is easier to test, debug, and parallelize across multi-core CPUs with zero race conditions.\n\n---\n\n### 3. Agile Methodologies\n* **Definition:** An iterative, collaborative project management approach emphasizing rapid delivery, flexibility, and customer collaboration.\n* **Popular Frameworks:**\n  * **Scrum:** Time-boxed iterations (sprints), daily standups, sprint reviews, and retrospectives.\n  * **Kanban:** Visual workflow boards with Work-In-Progress (WIP) limits for continuous flow.\n* **Core Focus:** Continuous customer feedback, adaptability to changing requirements, and frequent releases.\n\n---\n\n### 4. Design Patterns\n* **Definition:** Standardized, reusable architectural solutions to commonly occurring software design problems.\n* **Prominent Examples:**\n  * **Singleton:** Ensures a class has only one global instance throughout application lifecycle.\n  * **Observer:** Defines a one-to-many dependency where state changes automatically notify dependent objects.\n  * **Factory:** Creates objects without specifying the exact concrete class to instantiate.\n  * **MVC (Model-View-Controller):** Architectural pattern separating Data (Model), UI (View), and Business Logic (Controller).\n\n---\n\n### 5. Refactoring\n* **Definition:** The disciplined technique of restructuring existing source code to improve its internal structure without altering its external behavior.\n* **Benefits:** Eliminates code smells, improves readability, reduces technical debt, and boosts efficiency.\n\n---\n\n### 6. Test-Driven Development (TDD)\n* **Definition:** A software development process where automated test cases are written *before* the actual functional code.\n* **The TDD Cycle (Red-Green-Refactor):**\n  1. \ud83d\udd34 **Red:** Write a failing automated test case defining a desired feature.\n  2. \ud83d\udfe2 **Green:** Write the minimal code necessary to make the test pass.\n  3. \ud83d\udd35 **Refactor:** Clean up and optimize the code while ensuring tests remain green.\n* **Benefits:** Guarantees airtight test coverage, clarifies specifications, and prevents regressions.\n\n---\n\n### 7. Concurrency and Parallelism\n* **Definition:** Techniques allowing applications to handle multiple tasks concurrently or execute instructions simultaneously across multiple processor cores.\n* **Core Techniques:** Multithreading, Asynchronous Programming (`async`/`await`, Promises), Event-Driven Architectures.\n* **Benefits:** Drastically boosts throughput, responsiveness, and performance for I/O-bound and CPU-heavy operations.\n\n---\n\n### 8. Security Best Practices\n* **Definition:** Proactive engineering guidelines and defenses integrated into the development process to prevent malicious exploits.\n* **Key Techniques:** Input validation and sanitization, strong authentication/authorization, data encryption (in transit and at rest), secure session handling, principle of least privilege.\n* **Threat Mitigation:** Protects against SQL Injection (SQLi), Cross-Site Scripting (XSS), CSRF, and data breaches.\n\n---\n\n### 9. Code Review\n* **Definition:** Systematic peer examination of source code before merging into the main branch.\n* **Purpose:** Ensures code quality, enforces architectural consistency, catches bugs early, and spreads domain knowledge.\n* **Tools:** GitHub Pull Requests, GitLab Merge Requests, Gerrit.\n\n---\n\n### 10. Responsive Design & UX/UI\n* **Definition:** Techniques ensuring user interfaces adapt seamlessly across diverse screen dimensions, orientations, and platforms while providing an optimal user experience.\n* **Techniques:** CSS Media queries, flexible grid systems, wireframing, interactive prototyping, usability testing.\n* **Tools:** Figma, Adobe XD, Bootstrap, Tailwind CSS.\n",
+      topic3: "# \ud83d\udcca Topic 3: Algorithms, Flowcharts, and Pseudocode\n> **Reference Module:** `CC-102-T3.pptx`\n\n---\n\n## 1. Algorithms\n\n> [!NOTE]\n> **Definition:** An **algorithm** is a finite set of well-defined, unambiguous instructions or a systematic procedure for accomplishing a task that, given an initial state, executes step-by-step and terminates in a defined end-state.\n\n* **Etymology:** The word *algorithm* (pronounced AL-go-rith-um) derives from the name of the 9th-century Persian mathematician **Mohammed ibn-Musa al-Khwarizmi** (Baghdad royal court, c. 780\u2013850 AD). His seminal works also gave origin to the word **algebra**.\n* **Role in Computer Science:**\n  * A computer program is essentially an elaborate algorithm implemented in a programming language.\n  * Solves recurrent mathematical, computational, and logical problems through deterministic steps.\n\n---\n\n## 2. Flowcharts\n\n> [!NOTE]\n> **Definition:** A **flowchart** is a standardized diagrammatic representation of an algorithm, workflow, or process, illustrating sequential steps as specialized geometric boxes connected by directional arrows.\n\n* **Purpose & Application:** Visualizes program logic, workflow paths, and decision branches. Helps developers and stakeholders comprehend systems, identify flaws, eliminate bottlenecks, and optimize execution flow.\n* **Two Fundamental Box Types in Any Flowchart:**\n  1. **Processing Step (Activity):** Denoted by a **rectangular** box.\n  2. **Decision Point:** Denoted by a **diamond** box.\n\n---\n\n## 3. Flowchart Symbols and Notations\n\n```mermaid\ngraph TD\n    Term[\"Terminator (Oval)\"] --> Proc[\"Processing (Rectangle)\"]\n    Proc --> IO[\"Input / Output (Parallelogram)\"]\n    IO --> Dec{\"Decision (Diamond)\"}\n    Dec -->|Yes| Conn((\"Connector (Circle)\"))\n    Dec -->|No| Flow[Flowline / Arrow]\n```\n\n| Symbol Name | Geometric Shape | Description & Standard Usage |\n| :--- | :--- | :--- |\n| **Terminator** | **Oval / Rounded Rectangle / Circle** | Represents the entry (**Start**) or exit (**Stop / End**) point of a process. Also used for boundary events (e.g., *\"Submit Inquiry\"*, *\"Receive Product\"*). |\n| **Flowlines / Arrows** | **Lines with Arrowheads** | Indicates the **flow of control** from one operation to another. Solid lines represent standard flow; dashed lines represent custom control paths defined in a legend. |\n| **Processing** | **Rectangle** | Represents an action, arithmetic calculation, internal event, or data manipulation. **Most frequently used symbol** in flowcharts (e.g., `SUM = 0`, `COUNT = COUNT + 1`, `Add 1 to X`). |\n| **Input / Output (I/O)** | **Parallelogram** | Represents data entering or leaving the system (e.g., `READ A, B, C`, `DISPLAY sum`, `Get X from user`, `Customer Order`). |\n| **Decision** | **Diamond (Rhombus)** | Represents a conditional branching point evaluating to True/False or Yes/No. Divergent paths emerge from different vertices of the diamond (e.g., `IS A > B?`, `IS COUNT > 20?`). |\n| **Connectors** | **Circle (On-Page) / Pentagon (Off-Page)** | Connects separate flowlines across sections of a page or multiple pages to avoid messy intersecting lines. |\n\n---\n\n## 4. Types of Flowcharts\n1. **Program Flowchart:** Shows the detailed step-by-step sequence of instructions, loops, and conditions inside a computer program or subroutine to produce output.\n2. **System Flowchart:** Shows the high-level flow of data and control through the major physical and logical components of an entire information system (inputs, processors, storage, outputs).\n\n---\n\n## 5. Five (5) Core Rules of Flowcharting\n\n1. **Explicit Start & Stop:** Every flowchart must begin with an explicit **START** symbol and terminate with an explicit **STOP/END** symbol.\n2. **Standard Directional Flow:** The standard flow of sequence is from **TOP to BOTTOM** and **LEFT to RIGHT**. Loops must flow back upwards to an exact re-entry point.\n3. **One Chart Per Page:** There should be only **one** distinct flowchart per page for clarity and readability.\n4. **Title & Page Numbering:** Every flowchart page must be clearly labeled with a descriptive **Title** and a **Page Number**.\n5. **No Broken Flow:** A flowchart on one page should **not** break and jump awkwardly to another page without using proper formal connectors.\n\n---\n\n## 6. Advantages & Limitations of Flowcharts\n\n### Advantages:\n* **Enhanced Communication:** Clearly communicates complex system logic to non-technical clients, stakeholders, and team members.\n* **Effective Problem Analysis:** Facilitates visual dissection of problems to uncover edge cases and flaws.\n* **Essential Documentation:** Serves as a lasting blueprint for system documentation, audits, and handover.\n* **Efficient Coding:** Provides programmers with a precise roadmap for writing clean, error-free code.\n* **Systematic Debugging:** Assists in tracing execution paths during debugging to isolate logic errors.\n* **Simplified Maintenance:** Eases long-term software maintenance and updates by providing clear workflow maps.\n\n### Limitations:\n* **Complex Logic:** For intricate algorithms with multiple nested loops, flowcharts become clumsy, cluttered, and difficult to follow.\n* **Difficult Modifications:** Any change or inserted step often requires redrawing large sections or the entire chart.\n* **Reproduction Issues:** Geometric flowchart symbols cannot be easily typed on a standard keyboard.\n* **Loss of Essentials:** High-level intent can easily get lost in the minute technical details of how the chart is drawn.\n\n---\n\n## 7. Pseudocode\n\n> [!NOTE]\n> **Definition:** **Pseudocode** is a compact, informal, high-level description of a computer programming algorithm that uses the structural conventions of programming languages (e.g., `IF-THEN-ELSE`, `REPEAT-UNTIL`, `WHILE`) but omits complex subroutines, variable declarations, or language-specific syntax.\n\n* **Purpose:** Acts as a bridge between human natural language and formal machine code, enabling algorithmic design before implementation.\n\n---\n\n## 8. Detailed Walkthrough Examples\n\n### \ud83d\udcdd Example 1: Sum of First 50 Natural Numbers (1 to 50)\n* **Logic Breakdown:**\n  1. `START`\n  2. Initialize `SUM = 0`, `N = 0`\n  3. Increment counter: `N = N + 1`\n  4. Accumulate sum: `SUM = SUM + N`\n  5. Check condition: `IS N = 50?`\n     * **NO:** Loop back to Step 3 (`N = N + 1`)\n     * **YES:** Proceed to Step 6\n  6. Output result: `PRINT SUM`\n  7. `END`\n\n* **Equivalent Pseudocode:**\n```text\nSUM = 0\nN = 0\nREPEAT\n    N = N + 1\n    SUM = SUM + N\nUNTIL N = 50\nPRINT SUM\n```\n\n---\n\n### \ud83d\udcdd Example 2: Find the Largest of Three Numbers (A, B, C)\n* **Logic Breakdown:**\n  1. `START`\n  2. `READ A, B, C`\n  3. Decision: `IS A > B?`\n     * **YES:** Check `IS A > C?`\n       * *YES:* `PRINT A` $\rightarrow$ `END`\n       * *NO:* `PRINT C` $\rightarrow$ `END`\n     * **NO:** Check `IS B > C?`\n       * *YES:* `PRINT B` $\rightarrow$ `END`\n       * *NO:* `PRINT C` $\rightarrow$ `END`\n  4. `END`\n\n* **Equivalent Pseudocode:**\n```text\nREAD A, B, C\nIF A > B THEN\n    IF A > C THEN\n        PRINT A\n    ELSE\n        PRINT C\n    END IF\nELSE\n    IF B > C THEN\n        PRINT B\n    ELSE\n        PRINT C\n    END IF\nEND IF\n```\n\n---\n\n### \ud83d\udcdd Example 3: Sum All Even Numbers Between 1 and 20 (Repeat Loop with Null Else)\n* **Logic Breakdown:**\n  1. `START`\n  2. Initialize `sum = 0`, `count = 1`\n  3. Decision: `IS count EVEN?`\n     * **TRUE:** `sum = sum + count` $\rightarrow$ Proceed to Step 4\n     * **FALSE:** *(Null Else / Do Nothing)* $\rightarrow$ Proceed directly to Step 4\n  4. Increment counter: `count = count + 1`\n  5. Decision: `IS count > 20?`\n     * **FALSE:** Loop back to Step 3 (`IS count EVEN?`)\n     * **TRUE:** Proceed to Step 6\n  6. Output result: `DISPLAY sum`\n  7. `STOP`\n\n* **Equivalent Pseudocode:**\n```text\nsum = 0\ncount = 1\nREPEAT\n    IF count is even THEN\n        sum = sum + count\n    END IF\n    count = count + 1\nUNTIL count > 20\nDISPLAY sum\n```\n",
+      topic4: "# \ud83d\udce6 Topic 4: Variable Introduction & Naming Rules\n> **Reference Module:** `CC-102-T4-variable-introduction.pptx`\n\n---\n\n## 1. What is a Variable?\n\n> [!NOTE]\n> **Definition:** A **variable** is a named storage location in computer memory (RAM) allocated to hold data values that can be referenced, modified, and manipulated during program execution.\n\n### Primary Purposes of Variables:\n1. **Data Storage:** Store inputs, calculation results, and state data for computational processing.\n2. **Reuse & Manipulation:** Enable dynamic data updates and repeated referencing throughout execution.\n3. **Descriptive Labeling:** Assign human-readable identifiers to abstract memory addresses.\n\n---\n\n## 2. Rules for Naming Variables (Identifier Rules)\n\n1. **Initial Character:** Must strictly begin with an alphabetic letter (`a-z`, `A-Z`) or an underscore (`_`).\n2. **No Starting Digits:** A variable name **cannot** begin with a number/digit (e.g., `2ndVar` is invalid).\n3. **Allowed Characters:** Can contain letters, digits, and underscores. **No spaces** or special punctuation (e.g., `-`, `@`, `#`, `$`, `!`) are allowed.\n4. **Case-Sensitivity:** Identifiers are case-sensitive (`myVar`, `MyVar`, and `myvar` are distinct variables).\n5. **Reserved Keywords:** Cannot use language-reserved keywords (e.g., `int`, `float`, `class`, `if`, `while`, `for`, `return`).\n\n---\n\n## 3. Best Practices for Naming Variables\n\n* **Meaningful & Descriptive:** Choose self-explanatory names indicating intent.\n  * \u274c *Bad:* `a`, `b`, `x1`, `temp`\n  * \u2705 *Good:* `studentName`, `totalAmount`, `isValidUser`\n* **Use camelCase:** Adopt `camelCase` for variables, starting lowercase with subsequent words capitalized.\n  * *Examples:* `totalAmount`, `isValidUser`, `numOfStudents`\n* **Balance Clarity and Length:** Avoid overly abbreviated or excessively long names.\n\n---\n\n## 4. Valid vs. Invalid Variable Examples\n\n| Variable Identifier | Status | Reason / Explanation |\n| :--- | :---: | :--- |\n| `age` | \u2705 **Valid** | Starts with a letter, clear and concise. |\n| `_totalAmount` | \u2705 **Valid** | Starts with a legal underscore. |\n| `numOfStudents` | \u2705 **Valid** | Standard camelCase alphanumeric identifier. |\n| `2ndVar` | \u274c **Invalid** | Cannot begin with a numeric digit. |\n| `total-amount` | \u274c **Invalid** | Hyphens `-` are not allowed; compiler interprets as subtraction operator. |\n| `class` | \u274c **Invalid** | `class` is a reserved programming keyword. |\n\n---\n\n## 5. Variable Declaration & Initialization\n\n### General Syntax:\n```text\ndatatype variableName = value;\n```\n\n### Examples Across Languages:\n* **Java / C++ (Statically Typed):**\n  ```java\n  int age = 25;\n  double price = 99.95;\n  ```\n* **Python (Dynamically Typed):**\n  ```python\n  age = 25\n  price = 99.95\n  ```\n\n### Key Declarative Rules:\n* **Declaration Before Use:** In statically typed languages (Java, C++), variables must be declared with a data type before being read or assigned.\n* **Declaration Without Assignment:** Variables can be declared without an immediate initial value (e.g., `int age;`).\n* **Type Safety:** The assigned value must match the declared data type in statically typed languages.\n\n---\n\n## 6. Topic 4 Summary\n- Variables are fundamental to dynamic data storage and manipulation.\n- Adhering to naming rules and camelCase conventions ensures clean, readable, and maintainable software.\n",
+      topic5: "# \ud83d\udd22 Topic 5: Data Types with Modifiers\n> **Reference Module:** `5-Data-types-with-Modifiers.pptx`\n\n---\n\n## 1. Introduction to Data Types\n\n> [!NOTE]\n> **Definition:** **Data types** specify the type, size, format, and operations applicable to data that a variable can hold in computer memory.\n\n### Two Main Categories:\n1. **Primitive Data Types:** Basic, built-in data types directly supported by programming languages (integers, floating-point numbers, characters, booleans).\n2. **Non-Primitive Data Types:** Derived and user-defined reference types constructed from primitives (Arrays, Classes, Interfaces, Structs, Strings).\n\n---\n\n## 2. Primitive Data Types Breakdown\n\n| Category | Data Type | Description & Representation | Example Literal |\n| :--- | :--- | :--- | :--- |\n| **Integer Types** | `byte` | 8-bit signed integer | `120` |\n| | `short` | 16-bit signed integer | `32000` |\n| | `int` | 32-bit standard signed integer | `214748364` |\n| | `long` | 64-bit large signed integer | `9223372036854775807L` |\n| **Floating-Point Types** | `float` | Single-precision 32-bit decimal | `3.14159f` |\n| | `double` | Double-precision 64-bit decimal | `2.718281828459` |\n| **Character Type** | `char` | Single 16-bit Unicode character enclosed in single quotes | `'A'`, `'9'`, `'$'` |\n| **Boolean Type** | `boolean` / `bool` | Logical truth value representing two states | `true`, `false` |\n\n---\n\n## 3. Data Type Modifiers Overview\n\n> [!NOTE]\n> **Definition:** **Modifiers** are keywords prefixed to primitive data types to modify their default storage size, memory allocation, sign interpretation, or value range.\n\n### Four Common Modifiers:\n1. `signed`\n2. `unsigned`\n3. `short`\n4. `long`\n\n---\n\n## 4. Signed vs. Unsigned Modifiers\n\n```mermaid\ngraph LR\n    subgraph Signed Integer\n        S[\"Sign Bit (1 bit)\"] --- SD[\"Data Bits (31 bits)\"]\n    end\n    subgraph Unsigned Integer\n        UD[\"Data Bits (32 bits) - All Positive\"]\n    end\n```\n\n### `signed` Modifier:\n* **Default Status:** Default for integer types in C/C++.\n* **Range:** Can represent both positive and negative numbers, as well as zero.\n* **32-Bit `int` Range:** \n  $$\\mathbf{-2,147,483,648 \text{ to } 2,147,483,647} \\quad (-2^{31} \text{ to } 2^{31}-1)$$\n\n### `unsigned` Modifier:\n* **Range:** Represents **only non-negative values** (positive numbers and zero).\n* **Benefit:** By eliminating negative values, the positive range is doubled.\n* **32-Bit `unsigned int` Range:** \n  $$\\mathbf{0 \text{ to } 4,294,967,295} \\quad (0 \text{ to } 2^{32}-1)$$\n\n---\n\n## 5. Short vs. Long Modifiers\n\n### `short` Modifier:\n* **Memory Reduction:** Reduces the memory footprint allocated to an integer variable.\n* **Typical Size:** 16 bits (2 bytes).\n* **Value Range:** \n  $$\\mathbf{-32,768 \text{ to } 32,767} \\quad (-2^{15} \text{ to } 2^{15}-1)$$\n\n### `long` Modifier:\n* **Memory Expansion:** Increases memory allocation to accommodate large values beyond standard `int` capacity.\n* **Typical Size:** 64 bits (8 bytes).\n* **Value Range:** \n  $$\\mathbf{-9,223,372,036,854,775,808 \text{ to } 9,223,372,036,854,775,807} \\quad (-2^{63} \text{ to } 2^{63}-1)$$\n\n---\n\n## 6. Code Examples: With and Without Modifiers\n\n```c\n// Standard Primitive Declarations (Without Modifiers)\nint a = 10;\nfloat b = 3.14f;\n\n// Declarations With Modifiers\nunsigned int c = 250;           // Only positive integers (0 to ~4.29B)\nlong int d = 1234567890L;       // Extended 64-bit integer\nshort int e = 5;                // Memory-optimized 16-bit integer\n```\n\n---\n\n## 7. When to Use Modifiers (Best Practices)\n\n1. **Memory Optimization:**\n   * Use `short` when values are known to remain small, saving RAM in memory-constrained devices or embedded microcontrollers.\n   * Use `unsigned` when negative numbers are impossible (e.g., student ages, pixel coordinates, loop counts, memory addresses).\n2. **Handling Large Values:**\n   * Use `long` when working with numbers exceeding $\u0007pprox 2.14$ billion (e.g., timestamps, financial calculations, database primary keys).\n\n---\n\n## 8. Topic 5 Summary\n- Data types define data properties, while modifiers provide fine-grained optimization over memory and ranges.\n- Choose appropriate types and modifiers to ensure memory efficiency and avoid numeric overflow bugs.\n",
+      topic6: "# \ud83d\udd12 Topic 6: Understanding Constants in Programming\n> **Reference Module:** `6-Understanding-Constants-in-Programming_868135.pptx`\n\n---\n\n## 1. What are Constants?\n\n> [!NOTE]\n> **Definition:** **Constants** are fixed values assigned to meaningful identifiers that **do not change (remain immutable)** during the entire execution lifecycle of a program.\n\n### Purpose & Code Quality:\n* Represent invariant values such as mathematical constants ($\\pi$, $e$), physical constants (gravity), system thresholds, and configuration settings.\n* Eliminates unexplained **\"magic numbers\"** from code, significantly improving clarity and maintainability.\n\n---\n\n## 2. Why Use Constants? (Key Benefits)\n\n```mermaid\ngraph TD\n    Const[Benefits of Constants] --> R[Readability: Clear semantic meaning]\n    Const --> M[Maintainability: Update once across codebase]\n    Const --> E[Error Prevention: Prevents accidental overwriting]\n```\n\n1. **Readability:** Named constants provide semantic meaning to raw values (e.g., `MAX_STUDENTS` vs. a raw literal `30`).\n2. **Maintainability:** Modifying a constant in its declaration automatically updates its value across the entire application.\n3. **Error Prevention:** Compilers enforce immutability, preventing accidental reassignment of critical baseline values.\n\n---\n\n## 3. Declaring Constants Across Programming Languages\n\n### C / C++ (`const` Keyword):\n```cpp\nconst datatype CONSTANT_NAME = value;\n\n// Example:\nconst int MAX_STUDENTS = 30;\nconst double PI = 3.14159;\n```\n\n### Java (`final` Keyword):\n```java\nfinal datatype CONSTANT_NAME = value;\n\n// Example:\nfinal double PI = 3.14159;\nfinal int MAX_USERS = 100;\n```\n\n### Python (`ALL_CAPS` Convention):\n```python\n# Python has no native constant keyword; convention uses UPPERCASE identifiers\nPI = 3.14159\nGRAVITY = 9.8\nMAX_CONNECTIONS = 500\n```\n\n---\n\n## 4. Three (3) Types of Constants\n\n1. **Literal Constants:** Direct, raw values embedded into source statements (e.g., numbers `10`, `3.14`, characters `'A'`, strings `\"Hello\"`).\n2. **Symbolic Constants:** Named identifiers created using keywords like `const` or `final` (e.g., `const int MAX_USERS = 100;`).\n3. **Enumerations (`enum`):** Specialized user-defined types consisting of a set of named integral constants representing related items (e.g., Days of Week, Cardinal Directions, Game States).\n\n---\n\n## 5. Best Practices for Constants\n\n* **Naming Conventions:** Use `SCREAMING_SNAKE_CASE` (ALL_CAPS with underscores separating words).\n  * *Examples:* `MAX_SPEED`, `PI`, `DEFAULT_PORT`, `TIMEOUT_SECONDS`\n* **Meaningful & Descriptive:** Avoid vague names like `CONST1` or `VAL`; use explicit names like `MAX_USERS`, `DEFAULT_PORT`.\n\n---\n\n## 6. Variables vs. Constants\n\n| Attribute | Variables | Constants |\n| :--- | :--- | :--- |\n| **Mutability** | **Mutable** (values can be changed and reassigned at runtime) | **Immutable** (strictly fixed once initialized) |\n| **Declaration** | Standard variable syntax (`int x = 10;`) | Uses `const` (C++), `final` (Java), or `ALL_CAPS` (Python) |\n| **Usage** | Evolving states, loop counters, temporary results | Invariant thresholds, mathematical constants, system limits |\n\n---\n\n## 7. When to Use Constants (Common Scenarios)\n* **Scientific & Mathematical Values:** `PI = 3.14159`, `GRAVITY = 9.8`, `SPEED_OF_LIGHT = 299792458`\n* **System Capacities & Limits:** `MAX_USERS = 500`, `BUFFER_SIZE = 1024`, `MAX_RETRY_ATTEMPTS = 3`\n* **Network & App Configurations:** `DEFAULT_PORT = 8080`, `DATABASE_TIMEOUT = 30`\n\n---\n\n## 8. Topic 6 Summary\n- Constants make software reliable, self-documenting, maintainable, and resistant to accidental state changes.\n- Always prefer constants over hardcoding magic values directly in code.\n",
+      topic7: "# \u26a1 Topic 7: Understanding Operators in Programming\n> **Reference Module:** `7-Understanding-Operators-in-Programming_868133.pptx`\n\n---\n\n## 1. Introduction to Operators\n\n> [!NOTE]\n> **Definition:** **Operators** are special symbols, characters, or keywords that instruct the compiler or interpreter to perform specific mathematical, logical, relational, or bitwise operations on operands (variables, constants, or expressions).\n\n* **Operands:** The values, variables, or expressions upon which operators act.\n* **Purpose:** Core mechanism for evaluating conditions, calculating values, manipulating bits, and directing execution logic.\n\n---\n\n## 2. Seven (7) Categories of Operators\n\n### 1. Arithmetic Operators\nUsed to perform fundamental mathematical computations on numerical operands.\n\n| Operator | Operation Name | Description | Example (Java/C++) | Result |\n| :---: | :--- | :--- | :--- | :---: |\n| `+` | **Addition** | Adds two operands | `10 + 5` | `15` |\n| `-` | **Subtraction** | Subtracts right operand from left | `10 - 5` | `5` |\n| `*` | **Multiplication** | Multiplies two operands | `10 * 5` | `50` |\n| `/` | **Division** | Divides left operand by right | `10 / 4` | `2` *(Integer div)* |\n| `%` | **Modulus** | Returns remainder of integer division | `10 % 3` | `1` |\n\n```java\nint x = 10;\nx += 5; // Same as x = x + 5 (x becomes 15)\n```\n\n---\n\n### 2. Comparison (Relational) Operators\nUsed to compare two values, yielding a boolean result (`true` or `false`).\n\n| Operator | Name | Example | Evaluates To |\n| :---: | :--- | :--- | :---: |\n| `==` | Equal to | `5 == 5` | `true` |\n| `!=` | Not equal to | `5 != 3` | `true` |\n| `>` | Greater than | `10 > 20` | `false` |\n| `<` | Less than | `5 < 10` | `true` |\n| `>=` | Greater than or equal to | `10 >= 10` | `true` |\n| `<=` | Less than or equal to | `15 <= 10` | `false` |\n\n```java\nint a = 5, b = 10;\nboolean result = (a < b); // Result: true\n```\n\n---\n\n### 3. Logical Operators\nUsed to perform logical operations and combine multiple relational expressions.\n\n| Operator | Logical Operation | Rule / Behavior | Example | Result |\n| :---: | :--- | :--- | :--- | :---: |\n| `&&` | **Logical AND** | Returns `true` if and only if **both** operands are true | `(5 > 3) && (10 > 7)` | `true` |\n| `\\|\\|` | **Logical OR** | Returns `true` if **at least one** operand is true | `(5 > 10) \\|\\| (10 > 7)` | `true` |\n| `!` | **Logical NOT** | Inverts the boolean truth value | `!(5 == 5)` | `false` |\n\n---\n\n### 4. Bitwise Operators\nPerform bit-level manipulation directly on the binary representations of integers.\n\n| Operator | Bitwise Operation | Description | Example (a = 5 = `0101\u2082`, b = 3 = `0011\u2082`) | Result |\n| :---: | :--- | :--- | :--- | :---: |\n| `&` | **Bitwise AND** | Bit is 1 if both corresponding bits are 1 | `a & b` (`0101 & 0011`) | `0001\u2082` (`1`) |\n| `\\|` | **Bitwise OR** | Bit is 1 if at least one bit is 1 | `a \\| b` (`0101 \\| 0011`) | `0111\u2082` (`7`) |\n| `^` | **Bitwise XOR** | Bit is 1 if bits are different | `a ^ b` (`0101 ^ 0011`) | `0110\u2082` (`6`) |\n| `~` | **Bitwise NOT** | Inverts all bits (one's complement) | `~a` | `~0101\u2082` |\n| `<<` | **Left Shift** | Shifts bits left (multiplies by $2^n$) | `5 << 1` (`0101` $\rightarrow$ `1010`) | `10` |\n| `>>` | **Right Shift** | Shifts bits right (divides by $2^n$) | `10 >> 1` (`1010` $\rightarrow$ `0101`) | `5` |\n\n---\n\n### 5. Assignment Operators\nUsed to assign values to variables, with simple and compound forms.\n\n* **Simple Assignment:** `=` (e.g., `x = 10;`)\n* **Compound Assignment:** `+=`, `-=`, `*=`, `/=`, `%=`, `<<=`, `>>=`, `&=`, `^=`, `|=`\n  * `x += 5;` $\rightarrow$ `x = x + 5;`\n  * `x *= 2;` $\rightarrow$ `x = x * 2;`\n\n---\n\n### 6. Increment / Decrement Operators\nUnary operators that increase or decrease an integer variable by exactly 1.\n\n* **Increment (`++`):** Adds 1 (`a++` or `++a`)\n* **Decrement (`--`):** Subtracts 1 (`a--` or `--a`)\n\n#### Prefix vs. Postfix Evaluation:\n* **Prefix (`++a` / `--a`):** Value is modified *first*, then returned/used.\n* **Postfix (`a++` / `a--`):** Current value is used *first*, then modified.\n\n```java\nint a = 5;\na++; // a becomes 6\n```\n\n---\n\n### 7. Ternary Operator (Conditional Operator)\nA concise, inline three-operand shorthand replacement for simple `if-else` branching.\n\n```text\nvariable = (condition) ? expressionIfTrue : expressionIfFalse;\n```\n\n```java\nint a = 5, b = 10;\nint max = (a > b) ? a : b; // Since (5 > 10) is false, max is assigned 10\n```\n\n---\n\n## 3. Topic 7 Summary\n- Operators are the foundational mechanics used to manipulate numbers, evaluate conditions, and direct logic.\n- Mastering operator behavior and precedence ensures clean, concise, and bug-free code.\n",
+      topic8: "# \ud83c\udfaf Topic 8: Understanding Expressions in Programming\n> **Reference Module:** `8-Understanding-Expressions-in-Programming_868134.pptx`\n\n---\n\n## 1. What is an Expression?\n\n> [!NOTE]\n> **Definition:** An **expression** is a valid combination of variables, constants, literals, function calls, and operators that is evaluated according to operator precedence rules to produce a single value.\n\n### Purpose & Role:\n* Performs mathematical calculations, data transformations, and logical evaluations in programs.\n* Always evaluates to a concrete result that can be assigned to a variable, passed to a function, or used in control flow conditions.\n\n---\n\n## 2. Core Components of an Expression\n\n```mermaid\ngraph LR\n    Expr[\"Expression: 5 + 10\"]\n    Expr --- Op1[\"Operand: 5\"]\n    Expr --- Oper[\"Operator: +\"]\n    Expr --- Op2[\"Operand: 10\"]\n```\n\n1. **Operators:** Symbols and keywords specifying the action to perform (`+`, `-`, `*`, `/`, `==`, `&&`).\n2. **Operands:** Variables, constants, or literals on which the operators act.\n\n```java\nint a = 5 + 10; // '5' and '10' are operands, '+' is the operator, '5 + 10' is the expression evaluating to 15\n```\n\n---\n\n## 3. Six (6) Types of Expressions\n\n### 1. Arithmetic Expressions\n* **Definition:** Expressions that involve numerical operands and arithmetic operators, evaluating to a numerical value.\n* **Examples (Java):**\n  ```java\n  int sum = a + b - c;\n  float result = x / y * z;\n  ```\n\n---\n\n### 2. Relational Expressions\n* **Definition:** Expressions that compare two operands using comparison (relational) operators, evaluating strictly to a boolean value (`true` or `false`).\n* **Relational Operators:** `==`, `!=`, `>`, `<`, `>=`, `<=`\n* **Examples (Java):**\n  ```java\n  boolean isEqual = (x == y);\n  boolean isGreater = (a > b);\n  ```\n\n---\n\n### 3. Logical Expressions\n* **Definition:** Expressions that combine multiple boolean values or relational expressions using logical operators.\n* **Logical Operators:** `&&` (AND), `||` (OR), `!` (NOT)\n* **Examples (Java):**\n  ```java\n  boolean result = (a > b) && (c < d);\n  boolean notEqual = !(x == y);\n  ```\n\n---\n\n### 4. Assignment Expressions\n* **Definition:** Expressions that evaluate a right-hand expression and store the calculated value into a target variable on the left side.\n* **Example (Java):**\n  ```java\n  int result = a + b; // The sum of 'a' and 'b' is evaluated and assigned to 'result'\n  ```\n\n---\n\n### 5. Compound Expressions\n* **Definition:** Complex expressions that incorporate multiple operators, operands, and nested sub-expressions within a single statement.\n* **Example (Java):**\n  ```java\n  int result = (a + b) * (c - d);\n  ```\n\n#### Evaluation Order & Operator Precedence (PEMDAS):\n```mermaid\ngraph TD\n    P[\"1. Parentheses ()\"] --> E[\"2. Exponents ^\"]\n    E --> MD[\"3. Multiplication * & Division / (Left to Right)\"]\n    MD --> AS[\"4. Addition + & Subtraction - (Left to Right)\"]\n```\n1. **P** : Parentheses `()` (Highest precedence, evaluated first)\n2. **E** : Exponents `^`\n3. **M / D** : Multiplication `*` and Division `/` (evaluated left-to-right)\n4. **A / S** : Addition `+` and Subtraction `-` (evaluated left-to-right)\n\n---\n\n### 6. Conditional Expressions (Ternary Expressions)\n* **Definition:** Compact expressions that evaluate a condition and return one of two values based on whether the condition is true or false.\n* **Syntax (Java):**\n  ```java\n  variable = (condition) ? expression1 : expression2;\n  ```\n* **Example (Java):**\n  ```java\n  int max = (a > b) ? a : b;\n  ```\n\n---\n\n## 4. Topic 8 Summary & Best Practices\n- Expressions are central to programming logic, driving all computation and decision-making.\n- **Critical Best Practice:** Always understand operator precedence and associativity rules. Use parentheses `()` generously to eliminate ambiguity, guarantee correct order of operations, and improve code readability.\n"
+    };
+
+    let currentTab = 'overview';
+
+    // Initialize marked options
+    marked.setOptions({
+      highlight: function(code, lang) {
+        if (lang && hljs.getLanguage(lang)) {
+          return hljs.highlight(code, { language: lang }).value;
+        }
+        return hljs.highlightAuto(code).value;
+      },
+      breaks: true,
+      gfm: true
+    });
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'dark',
+      securityLevel: 'loose'
+    });
+
+    function switchTab(tabId) {
+      if (!markdownData[tabId]) return;
+      currentTab = tabId;
+
+      // Update active nav button
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabId);
+      });
+
+      // Render Markdown
+      const rawMarkdown = markdownData[tabId];
+      const htmlContent = marked.parse(rawMarkdown);
+      const container = document.getElementById('renderedContent');
+      container.innerHTML = htmlContent;
+
+      // Post-process: add Copy buttons to pre blocks
+      container.querySelectorAll('pre').forEach(pre => {
+        const btn = document.createElement('button');
+        btn.className = 'copy-btn';
+        btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+        btn.onclick = () => {
+          const codeText = pre.querySelector('code')?.innerText || pre.innerText;
+          navigator.clipboard.writeText(codeText);
+          btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+          setTimeout(() => {
+            btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+          }, 2000);
+        };
+        pre.appendChild(btn);
+      });
+
+      // Post-process: render mermaid diagrams
+      try {
+        mermaid.run({
+          nodes: container.querySelectorAll('.language-mermaid, .mermaid')
+        });
+      } catch (err) {
+        console.warn('Mermaid rendering error:', err);
+      }
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // Save tab to URL hash
+      window.location.hash = tabId;
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      
+      const themeBtn = document.getElementById('themeBtn');
+      const hljsTheme = document.getElementById('hljs-theme');
+      
+      if (next === 'light') {
+        themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        hljsTheme.href = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css';
+        mermaid.initialize({ theme: 'default' });
+      } else {
+        themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        hljsTheme.href = 'https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css';
+        mermaid.initialize({ theme: 'dark' });
+      }
+      
+      // Re-render active tab
+      switchTab(currentTab);
+    }
+
+    function filterNotes() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      if (!query) {
+        switchTab(currentTab);
+        return;
+      }
+
+      let matches = [];
+      for (const [tabId, md] of Object.entries(markdownData)) {
+        if (md.toLowerCase().includes(query)) {
+          matches.push({ tabId, md });
+        }
+      }
+
+      if (matches.length > 0) {
+        // If current tab doesn't have matches, switch to first matching tab
+        const currentHasMatch = matches.some(m => m.tabId === currentTab);
+        if (!currentHasMatch) {
+          switchTab(matches[0].tabId);
+        }
+      }
+    }
+
+    // Handle initial load from URL hash
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && markdownData[hash]) {
+        switchTab(hash);
+      } else {
+        switchTab('overview');
+      }
+    });
+  </script>
+</body>
+</html>
